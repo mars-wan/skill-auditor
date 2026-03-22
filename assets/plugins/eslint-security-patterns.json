@@ -1,0 +1,126 @@
+{
+  "name": "ESLint Security Patterns",
+  "description": "JavaScript/TypeScript security patterns inspired by ESLint",
+  "patterns": [
+    {
+      "id": "ES001",
+      "category": "System",
+      "severity": "Critical",
+      "pattern": "\\beval\\s*\\(",
+      "description": "使用 eval 执行动态代码",
+      "recommendation": "避免使用 eval，使用 Function 构造函数或其他安全替代方案"
+    },
+    {
+      "id": "ES002",
+      "category": "System",
+      "severity": "Critical",
+      "pattern": "\\bnew\\s+Function\\s*\\(",
+      "description": "使用 Function 构造函数",
+      "recommendation": "避免对不可信输入使用 Function 构造函数"
+    },
+    {
+      "id": "ES003",
+      "category": "Privacy",
+      "severity": "Critical",
+      "pattern": "(?i)(api[_-]?key|secret|password|token)\\s*[:=]\\s*['\"`]([^'\"`]{8,})['\"`]",
+      "description": "硬编码的敏感凭据",
+      "recommendation": "使用环境变量或安全的密钥管理系统"
+    },
+    {
+      "id": "ES004",
+      "category": "System",
+      "severity": "Critical",
+      "pattern": "\\b(child_process\\.(exec|execSync|spawn|spawnSync)|require\\(['\"]child_process['\"]\\))",
+      "description": "使用 child_process 执行系统命令",
+      "recommendation": "避免直接执行系统命令，或对输入进行严格验证"
+    },
+    {
+      "id": "ES005",
+      "category": "System",
+      "severity": "High",
+      "pattern": "\\b(fs\\.(unlink|rm|rmdir)|require\\(['\"]fs['\"]\\))",
+      "description": "使用文件系统删除操作",
+      "recommendation": "添加安全检查和确认机制"
+    },
+    {
+      "id": "ES006",
+      "category": "Privacy",
+      "severity": "High",
+      "pattern": "\\.innerHTML\\s*=",
+      "description": "直接设置 innerHTML，可能存在 XSS 风险",
+      "recommendation": "使用 textContent 或适当的 DOM 库进行转义"
+    },
+    {
+      "id": "ES007",
+      "category": "Privacy",
+      "severity": "Medium",
+      "pattern": "\\bdocument\\.write\\s*\\(",
+      "description": "使用 document.write，可能存在 XSS 风险",
+      "recommendation": "使用 DOM 操作方法代替 document.write"
+    },
+    {
+      "id": "ES008",
+      "category": "System",
+      "severity": "Medium",
+      "pattern": "\\bsetTimeout\\s*\\(\\s*['\"`]",
+      "description": "向 setTimeout 传递字符串代码",
+      "recommendation": "传递函数而不是字符串"
+    },
+    {
+      "id": "ES009",
+      "category": "System",
+      "severity": "Medium",
+      "pattern": "\\bsetInterval\\s*\\(\\s*['\"`]",
+      "description": "向 setInterval 传递字符串代码",
+      "recommendation": "传递函数而不是字符串"
+    },
+    {
+      "id": "ES010",
+      "category": "Privacy",
+      "severity": "High",
+      "pattern": "\\b(location\\.href|window\\.location)\\s*=\\s*['\"`]javascript:",
+      "description": "使用 javascript: URL",
+      "recommendation": "避免使用 javascript: 伪协议"
+    },
+    {
+      "id": "ES011",
+      "category": "Privacy",
+      "severity": "Medium",
+      "pattern": "\\.postMessage\\s*\\(",
+      "description": "使用 postMessage，注意验证消息源",
+      "recommendation": "始终验证 event.origin 和 event.source"
+    },
+    {
+      "id": "ES012",
+      "category": "System",
+      "severity": "Critical",
+      "pattern": "\\bvm\\.(runInNewContext|runInContext|runInThisContext)",
+      "description": "使用 vm 模块执行代码",
+      "recommendation": "避免对不可信代码使用 vm 模块"
+    },
+    {
+      "id": "ES013",
+      "category": "Privacy",
+      "severity": "Medium",
+      "pattern": "\\bXMLHttpRequest\\b|\\bfetch\\s*\\(.*['\"]http",
+      "description": "发起网络请求",
+      "recommendation": "验证目标 URL，使用安全的通信协议"
+    },
+    {
+      "id": "ES014",
+      "category": "System",
+      "severity": "Critical",
+      "pattern": "\\bprocess\\.env\\[.*['\"`](key|secret|password|token)",
+      "description": "在日志中输出环境变量中的敏感信息",
+      "recommendation": "不要记录或输出敏感的环境变量"
+    },
+    {
+      "id": "ES015",
+      "category": "Privacy",
+      "severity": "High",
+      "pattern": "\\blocalStorage\\.setItem|\\bsessionStorage\\.setItem",
+      "description": "在浏览器存储中保存数据",
+      "recommendation": "不要在 localStorage/sessionStorage 中保存敏感信息"
+    }
+  ]
+}

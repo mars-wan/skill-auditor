@@ -1,0 +1,102 @@
+{
+  "name": "Bandit Patterns",
+  "description": "Python security patterns inspired by Bandit",
+  "patterns": [
+    {
+      "id": "B101",
+      "category": "System",
+      "severity": "Critical",
+      "pattern": "\\b(assert)\\s*\\(",
+      "description": "使用 assert 语句，在优化模式下会被移除",
+      "recommendation": "使用常规的条件检查代替 assert"
+    },
+    {
+      "id": "B102",
+      "category": "System",
+      "severity": "Critical",
+      "pattern": "\\b(exec)\\s*\\(",
+      "description": "使用 exec 执行动态代码",
+      "recommendation": "避免使用 exec，使用更安全的替代方案"
+    },
+    {
+      "id": "B306",
+      "category": "System",
+      "severity": "High",
+      "pattern": "\\bmako\\.template\\.Template\\(",
+      "description": "使用 Mako 模板，可能存在模板注入",
+      "recommendation": "对用户输入进行严格验证和转义"
+    },
+    {
+      "id": "B307",
+      "category": "System",
+      "severity": "High",
+      "pattern": "\\bdjango\\.template\\.Template\\(",
+      "description": "使用 Django 模板，可能存在模板注入",
+      "recommendation": "使用 Django 的自动转义功能"
+    },
+    {
+      "id": "B311",
+      "category": "System",
+      "severity": "Medium",
+      "pattern": "\\brandom\\.(random|randint|choice|sample)",
+      "description": "使用不安全的随机数生成器",
+      "recommendation": "使用 secrets 模块代替 random 用于安全敏感场景"
+    },
+    {
+      "id": "B313",
+      "category": "System",
+      "severity": "Medium",
+      "pattern": "\\bpickle\\.(loads|load|dump|dumps)",
+      "description": "使用 pickle 序列化/反序列化",
+      "recommendation": "避免对不可信数据使用 pickle，使用 JSON 或其他安全格式"
+    },
+    {
+      "id": "B314",
+      "category": "System",
+      "severity": "Medium",
+      "pattern": "\\bdill\\.(loads|load|dump|dumps)",
+      "description": "使用 dill 序列化/反序列化",
+      "recommendation": "避免对不可信数据使用 dill，使用 JSON 或其他安全格式"
+    },
+    {
+      "id": "B321",
+      "category": "System",
+      "severity": "High",
+      "pattern": "\\bftplib\\.FTP\\(",
+      "description": "使用 FTP，传输不加密",
+      "recommendation": "使用 SFTP 或 FTPS 代替 FTP"
+    },
+    {
+      "id": "B501",
+      "category": "System",
+      "severity": "Critical",
+      "pattern": "\\brequests\\.(get|post|put|delete|patch|request).*verify\\s*=\\s*False",
+      "description": "禁用 SSL 证书验证",
+      "recommendation": "启用 SSL 证书验证"
+    },
+    {
+      "id": "B502",
+      "category": "System",
+      "severity": "High",
+      "pattern": "\\bssl\\._create_unverified_context",
+      "description": "创建未经验证的 SSL 上下文",
+      "recommendation": "使用标准的 SSL 上下文"
+    },
+    {
+      "id": "B601",
+      "category": "System",
+      "severity": "Critical",
+      "pattern": "\\b(paramiko|fabric)",
+      "description": "使用 SSH 相关库，注意安全配置",
+      "recommendation": "确保正确配置 SSH 密钥和主机验证"
+    },
+    {
+      "id": "B602",
+      "category": "System",
+      "severity": "Critical",
+      "pattern": "\\bsubprocess\\.(Popen|call|check_call|check_output|run).*shell\\s*=\\s*True",
+      "description": "使用 shell=True 执行子进程，存在命令注入风险",
+      "recommendation": "使用 shell=False 并传递参数列表"
+    }
+  ]
+}
